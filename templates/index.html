@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0E0F13">
+
+    <title>QueryMind AI | ShaiNexa.AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}">
+    </script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header class="topbar">
+        <div class="shell navigation">
+
+            <a class="brand" href="#top">
+                <span class="brand-mark">Q.</span>
+                QueryMind <span>AI</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="#workspace" class="nav-link">Workspace</a>
+                <a href="#schema" class="nav-link">Schema</a>
+                <a href="#history" class="nav-link">History</a>
+            </nav>
+        <div class="header-right"></div>
+            <div class="status">
+                <span></span>
+                Read-only SQL
+            </div>
+
+                <a
+                    href="https://shainexa-portfolio.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="header-brand"
+                >
+                    ShaiNexa<span>.AI</span> ↗
+                </a>
+            
+            </div>
+        </div>
+    </header>
+
+
+    <main class="shell" id="top">
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <h1>
+                    Ask your data.<br>
+                    <em>Discover more.</em>
+                </h1>
+
+                <p class="intro">
+                    Transform everyday questions into SQL
+                    and discover meaningful insights from
+                    your database.
+                </p>
+
+            </div>
+
+            <!-- Animated AI Engine -->
+
+            <div class="hero-art" aria-hidden="true">
+
+                <canvas id="data-orbit"></canvas>
+
+                <div class="orbit-core">
+                    <span class="core-icon">Q.</span>
+                    <span>AI ENGINE</span>
+                </div>
+
+                <span class="art-label art-in">
+                    Question
+                </span>
+
+                <span class="art-label art-out">
+                    Insight
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Query Workspace -->
+
+        <section id="workspace" class="workspace">
+
+            <div class="section-head">
+
+                <h2>Query Workspace</h2>
+
+                <span>Company Database / SQLite</span>
+
+            </div>
+
+            <div class="work-grid">
+
+                <div class="query-area">
+
+                    <!-- Query Input -->
+
+                    <form class="panel editor" id="query-form">
+
+                        <label for="question">
+                            What would you like to discover?
+                        </label>
+
+                        <textarea
+                            id="question"
+                            name="question"
+                            maxlength="2000"
+                            required
+                            placeholder="Ask a question about your database..."
+                        ></textarea>
+
+                        <div class="editor-footer">
+
+                            <span class="hint">
+                                Use sample data only.
+                                Prompts are sent to external AI providers.
+                            </span>
+
+                            <button
+                                id="run"
+                                class="primary"
+                                type="submit"
+                            >
+                                Run Query
+                                <span aria-hidden="true">→</span>
+                            </button>
+
+                        </div>
+
+                        <p id="query-status" role="status"></p>
+
+                    </form>
+
+
+                    <!-- Suggested Questions -->
+
+                    <div class="examples">
+
+                        <h3>Try an example</h3>
+
+                        <div class="example-grid">
+
+                            <button
+                                type="button"
+                                class="example"
+                                data-question="How many employees are there?"
+                            >
+                                <strong>Employee Count</strong>
+                                <span>↗</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="example"
+                                data-question="Show the five highest-paid employees."
+                            >
+                                <strong>Top Salaries</strong>
+                                <span>↗</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="example"
+                                data-question="Show the total project budget by department."
+                            >
+                                <strong>Project Budgets</strong>
+                                <span>↗</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="example"
+                                data-question="Show all employees in the IT department."
+                            >
+                                <strong>IT Employees</strong>
+                                <span>↗</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Database Explorer -->
+
+                <aside id="schema" class="panel schema">
+
+                    <div class="panel-head">
+                        <h3>Database Explorer</h3>
+                        <span>3 Tables</span>
+                    </div>
+
+
+                    <!-- Departments Table -->
+
+                    <details open>
+
+                        <summary>
+                            departments
+                            <span>3 columns</span>
+                        </summary>
+
+                        <ul>
+                            <li>
+                                department_id
+                                <small>PK</small>
+                            </li>
+
+                            <li>name</li>
+
+                            <li>location</li>
+                        </ul>
+
+                    </details>
+
+
+                    <!-- Employees Table -->
+
+                    <details>
+
+                        <summary>
+                            employees
+                            <span>6 columns</span>
+                        </summary>
+
+                        <ul>
+                            <li>
+                                employee_id
+                                <small>PK</small>
+                            </li>
+
+                            <li>name</li>
+                            <li>salary</li>
+                            <li>job_role</li>
+                            <li>hire_date</li>
+
+                            <li>
+                                department_id
+                                <small>FK</small>
+                            </li>
+                        </ul>
+
+                    </details>
+
+
+                    <!-- Projects Table -->
+
+                    <details>
+
+                        <summary>
+                            projects
+                            <span>4 columns</span>
+                        </summary>
+
+                        <ul>
+                            <li>
+                                project_id
+                                <small>PK</small>
+                            </li>
+
+                            <li>name</li>
+                            <li>budget</li>
+
+                            <li>
+                                department_id
+                                <small>FK</small>
+                            </li>
+                        </ul>
+
+                    </details>
+
+
+                    <!-- AI Providers -->
+
+                    <div class="providers">
+
+                        <p>AI Provider Order</p>
+
+                        <span>
+                            Gemini → Groq → OpenRouter
+                        </span>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- Query Results -->
+
+        <section class="workspace" id="results">
+
+            <div class="section-head">
+
+                <h2>Query Results</h2>
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div class="panel empty" id="empty">
+
+                <div class="empty-content">
+
+                    <h3>No results yet</h3>
+
+                    <p>
+                        Run a query to view your results,
+                        generated SQL and explanation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Result Content -->
+
+            <div id="result-content" hidden>
+
+                <!-- Result Metrics -->
+
+                <div class="metrics">
+
+                    <div>
+                        <span>AI Provider</span>
+                        <strong id="provider"></strong>
+                    </div>
+
+                    <div>
+                        <span>Rows Returned</span>
+                        <strong id="row-count"></strong>
+                    </div>
+
+                    <div>
+                        <span>Response Time</span>
+                        <strong id="elapsed"></strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Result Table -->
+
+                <div class="panel result-panel">
+
+                    <div class="panel-head">
+
+                        <h3>Result Table</h3>
+
+                        <button
+                            class="secondary"
+                            id="download"
+                            type="button"
+                        >
+                            Download CSV ↓
+                        </button>
+
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table
+                            id="result-table"
+                            aria-label="SQL query results"
+                        ></table>
+
+                    </div>
+
+                    <p class="hint">
+                        Showing up to 100 returned rows.
+                    </p>
+
+                </div>
+
+
+                <!-- Generated SQL and Explanation -->
+
+                <div class="detail-grid">
+
+                    <div class="panel result-panel">
+
+                        <div class="panel-head">
+
+                            <h3>Generated SQL</h3>
+
+                            <button
+                                id="copy-sql"
+                                class="secondary"
+                                type="button"
+                            >
+                                Copy
+                            </button>
+
+                        </div>
+
+                        <pre><code id="sql"></code></pre>
+
+                    </div>
+
+
+                    <div class="panel result-panel">
+
+                        <h3>Explanation</h3>
+
+                        <p
+                            id="explanation"
+                            class="explanation"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Query History -->
+
+        <section id="history" class="workspace">
+
+            <div class="section-head">
+
+                <h2>Query History</h2>
+
+                <button
+                    class="secondary"
+                    id="clear-history"
+                    type="button"
+                >
+                    Clear History
+                </button>
+
+            </div>
+
+            <div
+                id="history-list"
+                class="panel history-list"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer and Personal Branding -->
+
+    <footer class="shell footer">
+
+        <div class="footer-info">
+
+            <p>© 2026 QueryMind AI</p>
+
+            <span>
+                Fictional company database · Demo project
+            </span>
+
+        </div>
+
+        <div class="footer-brand">
+
+            <span>Designed & Developed by</span>
+
+            <a
+                href="https://shainexa-portfolio.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shainexa-brand"
+            >
+                ShaiNexa<span>.AI</span> ↗
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

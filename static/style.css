@@ -1,0 +1,1810 @@
+/* ========================================
+   1. COLOUR PALETTE
+======================================== */
+
+:root {
+    --bg: #0e0f13;
+    --surface: #17191e;
+    --surface-hover: #202329;
+    --border: #32353d;
+
+    --ink: #f3f2ef;
+    --muted: #b0b4be;
+    --silver: #aab8cc;
+    --green: #9bc6ad;
+
+    --radius: 12px;
+}
+
+
+/* ========================================
+   2. GLOBAL STYLING
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--silver);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.shell {
+    width: min(1440px, calc(100% - 96px));
+    margin-inline: auto;
+}
+
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+
+/* ========================================
+   3. NAVIGATION BAR
+======================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(14, 15, 19, 0.96);
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(14px);
+}
+
+.navigation {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--ink);
+    color: var(--bg);
+
+    border-radius: 10px;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.brand > span:last-child {
+    color: var(--silver);
+}
+
+.navigation nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    position: relative;
+    padding: 10px 0;
+
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 500;
+
+    transition: color 0.25s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+
+    height: 2px;
+    width: 0;
+
+    background: var(--silver);
+    transition: width 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--ink);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+
+/* ========================================
+   4. SHAINEXA.AI HEADER BRANDING
+======================================== */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.status > span {
+    width: 8px;
+    height: 8px;
+
+    background: var(--green);
+    border-radius: 50%;
+}
+
+.header-brand {
+    padding-left: 22px;
+    border-left: 1px solid var(--border);
+
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.header-brand span {
+    color: var(--silver);
+}
+
+.header-brand:hover {
+    color: var(--silver);
+}
+
+
+/* ========================================
+   5. HERO SECTION
+======================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 36px;
+
+    padding: 28px 0;
+    min-height: 255px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-copy {
+    animation: fade-up 0.6s ease both;
+}
+
+.hero h1 {
+    margin: 0;
+
+    font-size: clamp(38px, 4.2vw, 62px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -2.5px;
+}
+
+.hero h1 em {
+    color: var(--silver);
+    font-style: normal;
+}
+
+.intro {
+    max-width: 570px;
+    margin: 18px 0 0;
+
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   6. ANIMATED AI ENGINE
+======================================== */
+
+.hero-art {
+    position: relative;
+
+    height: 225px;
+    overflow: hidden;
+    border-radius: 20px;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(170, 184, 204, 0.09),
+        transparent 68%
+    );
+}
+
+.hero-art canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.orbit-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90px;
+    height: 90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    background: #191d25;
+    border: 1px solid #687689;
+    border-radius: 21px;
+
+    box-shadow: 0 0 35px rgba(170, 184, 204, 0.15);
+
+    animation: breathe 4s ease-in-out infinite;
+}
+
+.core-icon {
+    color: var(--ink);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.orbit-core span:last-child {
+    color: var(--silver);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+.art-label {
+    position: absolute;
+    padding: 7px 14px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.art-in {
+    top: 45%;
+    left: 7%;
+}
+
+.art-out {
+    top: 45%;
+    right: 7%;
+}
+
+
+/* ========================================
+   7. SECTION HEADINGS
+======================================== */
+
+.workspace {
+    padding: 28px 0 12px;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.section-head h2 {
+    margin: 0;
+
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -0.8px;
+}
+
+.section-head > span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+h3 {
+    margin-bottom: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   8. WORKSPACE LAYOUT
+======================================== */
+
+.work-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(280px, 1fr);
+
+    gap: 22px;
+    align-items: start;
+}
+
+.query-area {
+    min-width: 0;
+}
+
+.panel {
+    padding: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition: border-color 0.25s ease;
+}
+
+.panel:hover {
+    border-color: #484d57;
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.panel-head > span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   9. QUERY INPUT
+======================================== */
+
+.editor label {
+    display: block;
+    margin-bottom: 14px;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.editor textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 116px;
+
+    padding: 17px 18px;
+    resize: vertical;
+
+    background: var(--bg);
+    color: var(--ink);
+
+    border: 1px solid #414650;
+    border-radius: 10px;
+    outline: none;
+
+    font-size: 18px;
+    line-height: 1.6;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.editor textarea::placeholder {
+    color: #9298a5;
+}
+
+.editor textarea:focus {
+    border-color: var(--silver);
+    box-shadow: 0 0 0 3px rgba(170, 184, 204, 0.08);
+}
+
+.editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+#query-status {
+    margin: 14px 0 0;
+
+    font-size: 15px;
+    color: var(--silver);
+}
+
+#query-status:empty {
+    display: none;
+}
+
+
+/* ========================================
+   10. BUTTONS
+======================================== */
+
+.primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    min-height: 48px;
+    padding: 12px 24px;
+
+    background: var(--ink);
+    color: var(--bg);
+
+    border: 1px solid var(--ink);
+    border-radius: 9px;
+
+    font-size: 16px;
+    font-weight: 650;
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.primary:hover:not(:disabled) {
+    background: #ffffff;
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 20px rgba(243, 242, 239, 0.12);
+}
+
+.primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.secondary {
+    padding: 9px 16px;
+
+    background: transparent;
+    color: var(--ink);
+
+    border: 1px solid #454a55;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.secondary:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--silver);
+}
+
+
+/* ========================================
+   11. SUGGESTED QUERIES
+======================================== */
+
+.examples {
+    padding-top: 18px;
+}
+
+.examples h3 {
+    margin-bottom: 12px;
+
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.example {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    padding: 14px 18px;
+
+    background: var(--surface);
+    color: var(--ink);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    text-align: left;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.example strong {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.example span {
+    color: var(--silver);
+    font-size: 17px;
+}
+
+.example:hover {
+    transform: translateY(-2px);
+
+    background: var(--surface-hover);
+    border-color: #707b8b;
+}
+
+
+/* ========================================
+   12. DATABASE EXPLORER
+======================================== */
+
+.schema {
+    padding: 22px;
+}
+
+.schema details {
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+}
+
+.schema summary {
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+.schema summary:hover {
+    color: var(--silver);
+}
+
+.schema summary span {
+    float: right;
+
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.schema ul {
+    list-style: none;
+    padding: 0 0 0 18px;
+    margin: 12px 0 0;
+}
+
+.schema details[open] ul {
+    animation: fade-up 0.25s ease;
+}
+
+.schema li {
+    padding: 4px 0;
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--silver);
+    overflow-wrap: anywhere;
+}
+
+.schema small {
+    margin-left: 6px;
+    padding: 3px 6px;
+
+    background: #252a33;
+    color: var(--silver);
+
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.providers {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.providers p {
+    margin-bottom: 5px;
+
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.providers span {
+    color: var(--ink);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   13. EMPTY QUERY RESULTS
+======================================== */
+
+.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 105px;
+    padding: 20px;
+
+    border-style: dashed;
+    text-align: center;
+}
+
+.empty-content h3 {
+    margin-bottom: 5px;
+
+    color: var(--ink);
+    font-size: 17px;
+}
+
+.empty-content p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* ========================================
+   14. RESULT METRICS
+======================================== */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.metrics > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+    padding: 18px 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    animation: fade-up 0.4s ease both;
+}
+
+.metrics > div:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.metrics > div:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.metrics span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.metrics strong {
+    color: var(--ink);
+    font-size: 28px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   15. RESULT TABLE
+======================================== */
+
+.result-panel {
+    min-width: 0;
+    animation: fade-up 0.4s ease both;
+}
+
+.table-scroll {
+    max-height: 480px;
+    overflow: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    background: #242831;
+    color: var(--silver);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+td {
+    background: #17191e;
+    color: var(--ink);
+
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:nth-child(even) td {
+    background: #1b1e24;
+}
+
+tbody tr:hover td {
+    background: #292e37;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.result-panel > .hint {
+    margin: 12px 0 0;
+}
+
+
+/* ========================================
+   16. GENERATED SQL AND EXPLANATION
+======================================== */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+    margin-top: 18px;
+}
+
+pre {
+    margin: 0;
+    padding: 20px;
+
+    background: var(--bg);
+    color: #bdcce0;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.explanation {
+    margin: 14px 0 0;
+
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   17. QUERY HISTORY
+======================================== */
+
+.history-list {
+    padding: 10px 20px;
+
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.history-list > p {
+    margin: 12px 0;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.history-row:last-child {
+    border: none;
+}
+
+.history-row p {
+    margin: 0;
+
+    font-size: 16px;
+    color: var(--ink);
+
+    overflow-wrap: anywhere;
+}
+
+.history-row small {
+    display: block;
+    margin-top: 3px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.history-row button {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   18. FOOTER AND BRANDING
+======================================== */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+    padding: 28px 0;
+    margin-top: 28px;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer-info p {
+    margin-bottom: 4px;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.footer-info span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 3px;
+}
+
+.footer-brand > span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.shainexa-brand {
+    color: var(--ink);
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+
+    transition: color 0.25s ease;
+}
+
+.shainexa-brand span {
+    color: var(--silver);
+}
+
+.shainexa-brand:hover {
+    color: var(--silver);
+}
+
+
+/* ========================================
+   19. ANIMATIONS
+======================================== */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes breathe {
+    0%,
+    100% {
+        box-shadow:
+            0 0 25px rgba(170, 184, 204, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 45px rgba(170, 184, 204, 0.25);
+    }
+}
+
+
+/* ========================================
+   20. SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #414650;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5b6372;
+}
+
+
+/* ========================================
+   21. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .shell {
+        width: calc(100% - 56px);
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .navigation nav {
+        gap: 18px;
+    }
+
+    .header-right .status {
+        display: none;
+    }
+
+    .hero {
+        gap: 16px;
+    }
+
+    .work-grid {
+        grid-template-columns:
+            minmax(0, 1.7fr)
+            minmax(240px, 1fr);
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .shell {
+        width: calc(100% - 36px);
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .navigation nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero-art {
+        height: 200px;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ========================================
+   22. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 560px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .shell {
+        width: calc(100% - 28px);
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 19px;
+        gap: 5px;
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 21px;
+    }
+
+    .header-brand {
+        font-size: 16px;
+        padding-left: 0;
+        border: none;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .hero-art {
+        height: 180px;
+    }
+
+    .orbit-core {
+        width: 75px;
+        height: 75px;
+    }
+
+    .art-label {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .section-head h2 {
+        font-size: 23px;
+    }
+
+    .section-head > span {
+        font-size: 11px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .editor label {
+        font-size: 17px;
+    }
+
+    .editor textarea {
+        font-size: 16px;
+    }
+
+    .editor-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary {
+        width: 100%;
+    }
+
+    .example {
+        padding: 12px;
+    }
+
+    .example strong {
+        font-size: 13px;
+    }
+
+    .metrics {
+        gap: 8px;
+    }
+
+    .metrics > div {
+        padding: 12px 9px;
+    }
+
+    .metrics strong {
+        font-size: 20px;
+    }
+
+    .metrics span {
+        font-size: 11px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-brand {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ========================================
+   23. REDUCED MOTION SUPPORT
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* ========================================
+   SEPARATE NAVIGATION VIEWS
+======================================== */
+
+.separate-view,
+#history {
+    min-height: 65vh;
+
+    padding-top: 36px;
+
+    animation: fade-up 0.35s ease both;
+}
+
+.separate-view .schema {
+    width: 100%;
+    padding: 28px;
+}
+
+.separate-view .schema details {
+    padding: 22px 0;
+}
+
+.separate-view .schema summary {
+    font-size: 19px;
+}
+
+.separate-view .schema li {
+    font-size: 16px;
+    padding: 5px 0;
+}
+
+.separate-view .schema summary span {
+    font-size: 14px;
+}
+
+.nav-link.active {
+    color: var(--ink);
+}
+
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ========================================
+   PREMIUM DATABASE SCHEMA PAGE
+======================================== */
+
+.schema-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.schema-page-heading h2 {
+    font-size: 34px;
+    font-weight: 650;
+    letter-spacing: -1px;
+    margin: 0 0 8px;
+}
+
+.schema-page-heading p {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+}
+
+.schema-database-label {
+    padding: 9px 16px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--silver);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   DATABASE OVERVIEW CARDS
+======================================== */
+
+.schema-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.schema-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 115px;
+    padding: 22px 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.schema-stat:hover {
+    transform: translateY(-3px);
+    border-color: var(--silver);
+}
+
+.schema-stat span {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.schema-stat strong {
+    font-size: 36px;
+    font-weight: 650;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+
+/* ========================================
+   SCHEMA SECTION HEADING
+======================================== */
+
+.schema-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.schema-section-heading h3 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.schema-section-heading > span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   HORIZONTAL TABLE GRID
+======================================== */
+
+.schema-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 20px;
+}
+
+
+/* ========================================
+   INDIVIDUAL TABLE CARDS
+======================================== */
+
+.schema-card {
+    min-width: 0;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.schema-card:hover {
+    border-color: #687689;
+    transform: translateY(-3px);
+}
+
+.schema-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 22px;
+
+    background: #202329;
+    border-bottom: 1px solid var(--border);
+}
+
+.schema-card-header h3 {
+    margin: 0 0 5px;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.schema-card-header span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.schema-card-header .table-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background: #292e38;
+    color: var(--silver);
+
+    border: 1px solid #414956;
+    border-radius: 9px;
+
+    font-size: 24px;
+}
+
+
+/* ========================================
+   SCHEMA DATA TABLES
+======================================== */
+
+.schema-table-scroll {
+    overflow-x: auto;
+}
+
+.schema-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.schema-data-table th {
+    position: static;
+
+    padding: 13px 15px;
+    background: #111318;
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.schema-data-table td {
+    padding: 15px;
+
+    background: var(--surface);
+    color: var(--ink);
+
+    font-size: 14px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.schema-data-table tbody tr:nth-child(even) td {
+    background: #1b1e24;
+}
+
+.schema-data-table tbody tr:hover td {
+    background: #292e37;
+}
+
+.schema-data-table th:last-child,
+.schema-data-table td:last-child {
+    text-align: center;
+}
+
+.schema-data-table .column-name {
+    font-family: Consolas, monospace;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.schema-data-table .column-type {
+    color: var(--silver);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   PRIMARY AND FOREIGN KEYS
+======================================== */
+
+.schema-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.schema-key.pk {
+    background: #27333d;
+    color: #bed0e6;
+    border-color: #415365;
+}
+
+.schema-key.fk {
+    background: #27372f;
+    color: #acd3b8;
+    border-color: #40594a;
+}
+
+
+/* ========================================
+   TABLE RELATIONSHIPS
+======================================== */
+
+.relationship-panel {
+    margin-top: 30px;
+    padding: 28px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.relationship-panel h3 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.relationship-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+    padding: 36px 10px;
+}
+
+.relationship-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 7px;
+    min-height: 130px;
+    padding: 20px;
+
+    background: var(--bg);
+    border: 1px solid #414956;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.relationship-node strong {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.relationship-node > span {
+    color: var(--silver);
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.relationship-node small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.parent-node {
+    background: #232833;
+    border-color: #8492a5;
+}
+
+.relationship-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: 4px;
+}
+
+.relationship-connector span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.relationship-line {
+    color: var(--silver);
+    font-size: 32px;
+    line-height: 1;
+}
+
+.relationship-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+}
+
+.relationship-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   SCHEMA RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .schema-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schema-data-table th,
+    .schema-data-table td {
+        padding: 14px 20px;
+    }
+
+    .relationship-diagram {
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .schema-page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .schema-page-heading h2 {
+        font-size: 28px;
+    }
+
+    .schema-overview {
+        gap: 10px;
+    }
+
+    .schema-stat {
+        min-height: 90px;
+        padding: 15px;
+    }
+
+    .schema-stat span {
+        font-size: 12px;
+    }
+
+    .schema-stat strong {
+        font-size: 27px;
+    }
+
+    .schema-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .relationship-diagram {
+        flex-direction: column;
+    }
+
+    .relationship-node {
+        width: 100%;
+    }
+
+    .relationship-line {
+        transform: rotate(90deg);
+    }
+
+    .relationship-panel {
+        padding: 20px;
+    }
+
+    .schema-section-heading > span {
+        display: none;
+    }
+
+}
